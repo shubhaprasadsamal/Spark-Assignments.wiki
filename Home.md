@@ -2,7 +2,7 @@ Welcome to the Spark-Assignments wiki!
 
 ### Assignment -1
 
-* Count for each order status in orders table:
+#### Count for each order status in orders table:
 
 val orders  = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
 
