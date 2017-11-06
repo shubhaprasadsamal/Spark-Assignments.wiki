@@ -45,3 +45,5 @@ hadoop fs -tail /user/shubhaprasadsamal/data/wordcount/saveAsTestFile/part-00000
 hadoop fs -copyFromLocal /home/shubhaprasadsamal/smalldeck.txt /user/shubhaprasadsamal/HDFSLocation/
 
 hadoop fs -copyToLocal /user/shubhaprasadsamal/HDFSLocation/smalldeck.txt /home/shubhaprasadsamal/
+
+hdfs fsck /user/shubhaprasadsamal/data/wordcount/wordcount.txt -files -blocks -locations
