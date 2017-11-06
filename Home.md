@@ -13,3 +13,22 @@ ordersMap.take(5).foreach(println)
 val ordersMapReduceByKey = ordersMap.reduceByKey((a,b) => a+b)
 
 ordersMapReduceByKey.collect().foreach(println)
+
+
+### Assignment -2
+
+#### Word count program and save the result as text file in HDFS location:
+
+val wc = sc.textFile("file:///home/shubhaprasadsamal/data/wordcount/wordcount.txt")
+
+val wcFM = wc.flatMap(rec => rec.split(" "))
+
+val wcFMmap = wcFM.map(rec => (rec,1))
+
+val wcFMmapRBK = wcFMmap.reduceByKey((a,b) => a+b)
+
+wcFMmapRBK.take(10).foreach(println)
+
+val wcFMmapRBK_SATF = wcFMmapRBK.saveAsTextFile("/user/shubhaprasadsamal/data/wordcount/saveAsTestFile/")
+
+hadoop fs -tail /user/shubhaprasadsamal/data/wordcount/saveAsTestFile/part-00000
