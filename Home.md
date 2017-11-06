@@ -46,4 +46,6 @@ hadoop fs -copyFromLocal /home/shubhaprasadsamal/smalldeck.txt /user/shubhaprasa
 
 hadoop fs -copyToLocal /user/shubhaprasadsamal/HDFSLocation/smalldeck.txt /home/shubhaprasadsamal/
 
+*** To check the properties of the file
+
 hdfs fsck /user/shubhaprasadsamal/data/wordcount/wordcount.txt -files -blocks -locations
