@@ -27,7 +27,7 @@ val wcFMmap = wcFM.map(rec => (rec,1))
 
 val wcFMmapRBK = wcFMmap.reduceByKey((a,b) => a+b)
 
-*If we want to print the result as TAB separated:
+***If we want to print the result as TAB separated:
 
 val wcFMmapRBK_TabSeparated = wcFMmapRBK.map(rec => rec._1+"\t"+rec._2)
 
