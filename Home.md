@@ -36,3 +36,12 @@ wcFMmapRBK.take(10).foreach(println)
 val wcFMmapRBK_SATF = wcFMmapRBK.saveAsTextFile("/user/shubhaprasadsamal/data/wordcount/saveAsTestFile/")
 
 hadoop fs -tail /user/shubhaprasadsamal/data/wordcount/saveAsTestFile/part-00000
+
+
+### Assignment -3
+
+#### Copy a file from Local to HDFS / fro, HDFS to Local:
+
+hadoop fs -copyFromLocal /home/shubhaprasadsamal/smalldeck.txt /user/shubhaprasadsamal/HDFSLocation/
+
+hadoop fs -copyToLocal /user/shubhaprasadsamal/HDFSLocation/smalldeck.txt /home/shubhaprasadsamal/
