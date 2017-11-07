@@ -90,3 +90,19 @@ joinRDDMapGBK.count()
 
 * Aggregate By Key:
 
+
+### Assignment -5
+
+#### Get the total count for each suit in cards data. Cards data has three field i.e. color, suit, number:
+
+val cRDD = sc.textFile("file:///home/shubhaprasadsamal/data/cards/smalldeck.txt")
+
+
+val cRDDMap = cRDD.map(x => (x.split("\\|")(1),1))
+
+val cRDDMapRBK = cRDDMap.reduceByKey((a,b) => a+b)
+
+val cRDDMapGBK = cRDDMap.groupByKey().map(x => (x._1,x._2.sum))
+
+cRDDMapRBK.take(5).foreach(println)
+
