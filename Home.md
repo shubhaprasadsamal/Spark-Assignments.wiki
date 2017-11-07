@@ -49,3 +49,44 @@ hadoop fs -copyToLocal /user/shubhaprasadsamal/HDFSLocation/smalldeck.txt /home/
 *** To check the properties of the file
 
 hdfs fsck /user/shubhaprasadsamal/data/wordcount/wordcount.txt -files -blocks -locations
+
+
+### Assignment -4
+
+#### Get the total revenue for each day only for CLOSED and COMPLETE orders:
+
+val oRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
+
+val oRDDFilter = oRDD.filter(x => x.split(",")(3) == "COMPLETE" || x.split(",")(3) == "CLOSED")
+
+val oRDDFilterMap = oRDDFilter.map(x => (x.split(",")(0).toInt,x.split(",")(1)))
+
+
+val oiRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/order_items")
+
+val oiRDDMap = oiRDD.map(x => (x.split(",")(1).toInt,x.split(",")(4).toDouble))
+
+
+
+val joinRDD = oRDDFilterMap.join(oiRDDMap) 
+
+joinRDD.count() - If we join other way also, result will be same - 75408
+
+
+val joinRDDMap = joinRDD.map(x => x._2)
+
+
+* Reduce By Key:
+
+val joinRDDMapRBK = joinRDDMap.reduceByKey((a,b) => a+b)
+
+joinRDDMapRBK.count() -- 364
+
+* Group By Key:
+
+val joinRDDMapGBK = joinRDDMap.groupByKey().map(x => (x._1,x._2.sum))
+
+joinRDDMapGBK.count()
+
+* Aggregate By Key:
+
