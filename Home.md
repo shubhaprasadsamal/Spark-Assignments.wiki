@@ -82,6 +82,12 @@ val joinRDDMapRBK = joinRDDMap.reduceByKey((a,b) => a+b)
 
 joinRDDMapRBK.count() -- 364
 
+#### Print the result with tab delimited:
+
+val RDDTab = joinRDDMapRBK.map(x => x._1+"\t"+x._2)
+
+RDDTab.take(5).foreach(println)
+
 * Group By Key:
 
 val joinRDDMapGBK = joinRDDMap.groupByKey().map(x => (x._1,x._2.sum))
