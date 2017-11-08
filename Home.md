@@ -51,7 +51,7 @@ hadoop fs -copyToLocal /user/shubhaprasadsamal/HDFSLocation/smalldeck.txt /home/
 hdfs fsck /user/shubhaprasadsamal/data/wordcount/wordcount.txt -files -blocks -locations
 
 
-### Assignment -4
+### Assignment -4 (Revise Again)
 
 #### Get the total revenue for each day only for CLOSED and COMPLETE orders:
 
@@ -112,3 +112,37 @@ val cRDDMapGBK = cRDDMap.groupByKey().map(x => (x._1,x._2.sum))
 
 cRDDMapRBK.take(5).foreach(println)
 
+
+
+### Assignment -6
+
+#### Get the total revenue and count of order item for each day only for CLOSED and COMPLETE orders:
+
+
+val oRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
+
+val oRDDFilter = oRDD.filter(x => x.split(",")(3) == "COMPLETE" || x.split(",")(3) == "CLOSED")
+
+val oRDDFilterMap = oRDDFilter.map(x => (x.split(",")(0).toInt,x.split(",")(1)))
+
+
+val oiRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/order_items")
+
+val oiRDDMap = oiRDD.map(x => (x.split(",")(1).toInt,x.split(",")(4).toDouble))
+
+
+
+val joinRDD = oRDDFilterMap.join(oiRDDMap) 
+
+val joinRDDMap = joinRDD.map(x => x._2)
+
+
+val joinRDDMapABK = joinRDDMap.aggregateByKey((0.0,0))((a,b) => (a._1+b,a._2+1), (totA,totB) => ((totA._1+totB._1),(totA._2+totB._2)))
+
+OR
+
+val joinRDDMapM = joinRDDMap.map(x => (x._1,(x._2,1)))
+
+val joinRDDMapMRBK = joinRDDMapM.reduceByKey((a,b) => (a._1+b._1,a._2+b._2))
+
+joinRDDMapMRBK.take(10).foreach(println)
