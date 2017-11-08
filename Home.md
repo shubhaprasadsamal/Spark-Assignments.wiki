@@ -172,4 +172,16 @@ val productsMap = productsRDDF.map(x => {
      | })
 
 
+productsMap.sortByKey(false).take(15).foreach(println)
 
+#### Display the record based on ascending order of product category id and descending order of price:
+
+val productsRDDFMap = productsRDDF.map(x => {
+
+     | val r = x.split(",")
+
+     | ((r(1).toInt,-r(4).toDouble),x)
+
+     | })
+
+productsRDDFMap.sortByKey().take(15).foreach(println)
