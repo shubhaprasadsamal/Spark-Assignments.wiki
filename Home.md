@@ -146,3 +146,9 @@ val joinRDDMapM = joinRDDMap.map(x => (x._1,(x._2,1)))
 val joinRDDMapMRBK = joinRDDMapM.reduceByKey((a,b) => (a._1+b._1,a._2+b._2))
 
 joinRDDMapMRBK.take(10).foreach(println)
+
+
+
+### Assignment -7
+
+#### UP Election:
