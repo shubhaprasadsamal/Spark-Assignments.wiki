@@ -155,7 +155,7 @@ joinRDDMapMRBK.take(10).foreach(println)
 
 
 
-### Assignment -8
+### Assignment -8 (Sorting)
 
 #### Display the record based on product category id and price:
 
@@ -185,3 +185,25 @@ val productsRDDFMap = productsRDDF.map(x => {
      | })
 
 productsRDDFMap.sortByKey().take(15).foreach(println)
+
+
+
+### Assignment -9 (Ranking)
+
+#### Get top 5 product for each category: (Not Completed)
+
+val categoriesRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/categories")
+
+val categoriesRDDMap = categoriesRDD.map(x => {
+     | val y = x.split(",")
+     | (y(0).toInt,y(2))
+     | })
+
+val productsRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
+
+val productsRDDF = productsRDD.filter(x => x.split(",")(4) != "")
+
+val productsRDDFMap = productsRDDF.map(x =>{
+     | val y = x.split(",")
+     | (y(1).toInt,x)
+     | })
