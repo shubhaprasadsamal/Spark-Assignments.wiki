@@ -152,3 +152,24 @@ joinRDDMapMRBK.take(10).foreach(println)
 ### Assignment -7
 
 #### UP Election:
+
+
+
+### Assignment -8
+
+#### Display the record based on product category id and price:
+
+val productsRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
+
+val productsRDDF = productsRDD.filter(x => x.split(",")(4) != "")
+
+val productsMap = productsRDDF.map(x => {
+
+     | val y = x.split(",")
+
+     | ((y(1).toInt,y(4).toDouble),x)
+
+     | })
+
+
+
