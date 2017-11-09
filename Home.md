@@ -207,3 +207,12 @@ val productsRDDFMap = productsRDDF.map(x =>{
      | val y = x.split(",")
      | (y(1).toInt,x)
      | })
+
+
+
+
+### Assignment -10 (saveAsSequenceFile format)
+
+#### Save the RDD as sequence file and then read it. Also write into sequence file without key and read it:
+
+
