@@ -213,6 +213,48 @@ val productsRDDFMap = productsRDDF.map(x =>{
 
 ### Assignment -10 (saveAsSequenceFile format)
 
-#### Save the RDD as sequence file and then read it. Also write into sequence file without key and read it:
+#### Save the RDD as sequence file and then read it. Also write the file into sequence file without key and read it:
+
+import org.apache.hadoop.io._ (optional in ItVersity Lab)
+
+val ordersRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
+
+val ordersRDDMapSeq = ordersRDDMap.saveAsTextFile("/user/shubhaprasadsamal/data/RDDText/orders")
+
+* create Key,value pair of RDD in order to save as sequence file:
+
+val ordersRDDMap = ordersRDD.map(x => (x.split(",")(0),x))
+
+val ordersRDDMapSeq = ordersRDDMap.saveAsSequenceFile("/user/shubhaprasadsamal/data/RDDSeq/orders")
+
+
+
+### Assignment -11 (SequenceFile format)
+
+#### read the Sequencefile. Also write the file into sequence file without key and read it:
+
+import org.apache.hadoop.io._
+
+val ordersseqRDD = sc.sequenceFile("/user/shubhaprasadsamal/data/RDDSeq/orders", classOf[IntWritable], classOf[Text])
+
+
+
+### Assignment -12 (SequenceFile format)
+
+#### write the file into sequence file without key and read it:
+
+import org.apache.hadoop.io._
+
+val ordersRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
+
+val ordersRDDMap = ordersRDD.map(rec => (NullWritable.get(),rec))
+
+val ordersRDDMapSeq = ordersRDDMap.saveAsSequenceFile("/user/shubhaprasadsamal/data/RDDSeq/OrdersNoKey")
+
+
+### Assignment -13 (SequenceFile format)
+
+#### Read the sequence file which has no Key:
+
 
 
