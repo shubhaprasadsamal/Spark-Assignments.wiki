@@ -231,11 +231,15 @@ val ordersRDDMapSeq = ordersRDDMap.saveAsSequenceFile("/user/shubhaprasadsamal/d
 
 ### Assignment -11 (SequenceFile format)
 
+* int -> classOf[IntWritable], float -> classOf[FloatWritable], long -> classOf[LongWritable],text -> classOf[Text]
+
 #### read the Sequencefile:
 
 import org.apache.hadoop.io._
 
 val ordersseqRDD = sc.sequenceFile("/user/shubhaprasadsamal/data/RDDSeq/orders", classOf[IntWritable], classOf[Text])
+
+Try see the result
 
 
 
@@ -270,3 +274,15 @@ val ordersSeqRDDMap = ordersSeqRDD.map(rec => rec._2.toString())
 
 ordersSeqRDDMap.take(10).foreach(println)
 
+
+
+### Assignment -14 (SequenceFile using saveAsHadoopFile)
+
+#### Write sequence file by using saveAsHadoopFile:
+
+
+val ordersRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
+
+val ordersRDDMap = ordersRDD.map(x => (new IntWritable(x.split(",")(0).toInt),new Text(x)))
+
+ordersRDDMap.saveAsNewAPIHadoopFile("/user/shubhaprasadsamal/data/RDDHadoopFile/orders")
