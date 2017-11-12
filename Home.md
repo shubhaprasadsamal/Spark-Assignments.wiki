@@ -210,7 +210,6 @@ val productsRDDFMap = productsRDDF.map(x =>{
 
 
 
-
 ### Assignment -10 (saveAsSequenceFile format)
 
 #### Save the RDD as sequence file :
